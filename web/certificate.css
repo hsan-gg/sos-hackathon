@@ -1,0 +1,31 @@
+/* Certificat de gratitude */
+.cert { width: min(70rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); border: 0; border-radius: 1.4rem; padding: 0; overflow: hidden; color: var(--ink); background: var(--cloud); box-shadow: 0 2rem 5rem #0e086866; }
+.cert[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); animation: rise .3s ease both; }
+.cert::backdrop { background: #0e086866; backdrop-filter: blur(3px); }
+.cert-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; background: var(--navy); color: #fff; padding: 1rem 1.4rem; }
+.cert-head h2 { font-size: 1.35rem; }
+.cert-head small { display: block; }
+.cert-close { flex: none; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: #fff; color: var(--navy); font-size: 1rem; cursor: pointer; }
+.cert-body { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 1.4rem; align-items: start; padding: 1.4rem; overflow-y: auto; }
+.cert-preview { display: block; width: 100%; height: auto; aspect-ratio: 1754 / 1240; background: #fff; border-radius: .5rem; box-shadow: var(--shadow); }
+.cert-side { display: grid; gap: .7rem; }
+.cert-side label { font-weight: 700; color: var(--navy); }
+.cert-side input { width: 100%; border: 2px solid #dbe4ee; border-radius: .9rem; padding: .7rem 1rem; font: 700 1.1rem Quicksand, sans-serif; color: var(--navy); background: #fff; }
+.cert-side input:focus { border-color: var(--cyan); }
+.cert-hint { font-size: .9rem; }
+.cert-actions { display: grid; gap: .6rem; margin-top: .3rem; }
+.cert-status { min-height: 1.6em; font-weight: 700; color: var(--navy); }
+.cert-status.err { background: #fff4d6; border-left: .3rem solid var(--sun); border-radius: .5rem; padding: .5rem .8rem; color: var(--ink); }
+.cert-print { display: none; }
+@media (max-width: 760px) {
+  .cert { width: 100%; max-width: 100%; max-height: 94%; margin: auto 0 0; border-radius: 1.4rem 1.4rem 0 0; }
+  .cert-body { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+}
+
+/* Printing while the certificate is open prints only its image, on one A4 landscape page. */
+@page certificate { size: A4 landscape; margin: 0; }
+@media print {
+  body:has(.cert[open]) > :not(.cert-print) { display: none !important; }
+  body:has(.cert[open]) > .cert-print { display: block; page: certificate; }
+  .cert-print img { display: block; width: 100%; height: auto; }
+}

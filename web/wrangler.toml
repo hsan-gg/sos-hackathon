@@ -1,0 +1,17 @@
+name = "sos-ticket-journey"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sos-ticket-journey"
+database_id = "436ea679-c30f-40d4-be7e-20efaff73e13"

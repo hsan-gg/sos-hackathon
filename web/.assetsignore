@@ -1,0 +1,16 @@
+.assetsignore
+.env*
+.gitignore
+.vercel
+.vercelignore
+README.md
+api
+lib
+node_modules
+package.json
+package-lock.json
+schema.sql
+test.js
+*.test.js
+worker.js
+wrangler.toml
